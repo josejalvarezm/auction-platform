@@ -1,0 +1,54 @@
+name = "auction-actors-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Add your Cloudflare account ID
+account_id = "YOUR_CLOUDFLARE_ACCOUNT_ID"
+
+# Enable workers.dev subdomain (needed for WebSocket)
+workers_dev = true
+
+# Custom domain route (optional - configure after deployment)
+# [[routes]]
+# pattern = "api.your-domain.com/*"
+# zone_name = "your-domain.com"
+
+# Durable Objects
+[durable_objects]
+bindings = [
+  { name = "AUCTION_ACTOR", class_name = "AuctionActor" },
+  { name = "WALLET_ACTOR", class_name = "WalletActor" },
+  { name = "PAYMENT_SAGA_ACTOR", class_name = "PaymentSagaActor" },
+  { name = "SESSION_ACTOR", class_name = "SessionActor" },
+  { name = "BOT_ACTOR", class_name = "BotActor" }
+]
+
+# Durable Object migrations
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AuctionActor", "WalletActor", "PaymentSagaActor", "SessionActor"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["BotActor"]
+
+# D1 Database binding (create with: wrangler d1 create auction-db)
+[[d1_databases]]
+binding = "DB"
+database_name = "auction-db"
+database_id = "YOUR_D1_DATABASE_ID"
+
+# R2 Bucket for auction images (create with: wrangler r2 bucket create auction-images)
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "auction-images"
+
+# Environment variables
+[vars]
+ENVIRONMENT = "development"
+
+# Development settings
+[dev]
+port = 8787
+local_protocol = "http"

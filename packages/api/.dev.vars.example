@@ -1,0 +1,12 @@
+# Development environment variables for wrangler dev
+# Copy to .dev.vars and fill in your values
+
+BRAINTREE_MERCHANT_ID=your_sandbox_merchant_id
+BRAINTREE_PUBLIC_KEY=your_sandbox_public_key
+BRAINTREE_PRIVATE_KEY=your_sandbox_private_key
+BRAINTREE_ENVIRONMENT=sandbox
+
+RESEND_API_KEY=your_resend_api_key
+RESEND_FROM_EMAIL=noreply@your-domain.com
+
+JWT_SECRET=development_jwt_secret_change_in_production

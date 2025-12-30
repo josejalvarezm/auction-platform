@@ -1,0 +1,39 @@
+{
+  "name": "auction-platform",
+  "version": "1.0.0",
+  "description": "Actor-based real-time auction platform demonstrating production-grade patterns",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "deploy:api": "pnpm --filter api deploy:worker",
+    "deploy:frontend": "pnpm --filter frontend deploy",
+    "db:migrate": "pnpm --filter api db:migrate",
+    "db:seed": "pnpm --filter api db:seed",
+    "demo:reset": "pnpm --filter api demo:reset"
+  },
+  "keywords": [
+    "auction",
+    "actor-model",
+    "cloudflare",
+    "durable-objects",
+    "real-time"
+  ],
+  "author": "josejalvarezm",
+  "license": "MIT",
+  "packageManager": "pnpm@10.26.2",
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.50.1",
+    "@typescript-eslint/parser": "^8.50.1",
+    "eslint": "^9.39.2",
+    "turbo": "^2.3.0",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
+
